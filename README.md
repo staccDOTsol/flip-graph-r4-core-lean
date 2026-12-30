@@ -28,15 +28,17 @@ The kernel checks all 42,504 original subsets and the 10,626 new subsets contain
 
 The formal path uses explicit face compatibility and circuit exchange hypotheses. The geometric implications from the finite certificates to a face-to-face tiling of the real convex hull, and the paper's disconnectedness theorem, remain outside this file. See [the verification report](NEXT_STEP_RESULT_V2.md) for the precise scope.
 
-## Theorems and Axioms
+## Public theorems and axioms
 
-Verified with `lean -DautoImplicit=false FlipGraphR4Core.lean` on Lean `v4.37.1` (`0` errors, `0` warnings).
+The [CI contract](ci/contract.json) covers all 223 compiled theorems, including 13 private theorems and 190 generated helpers. These are the 20 public theorems declared in the source.
 
 | Theorem (`FlipGraphR4Core.*`) | Axioms |
 | --- | --- |
 | `pts24_stats` | none (`0` axioms) |
 | `extraPt_strictly_interior_central` | none (`0` axioms) |
 | `config_counts_exact` | none (`0` axioms) |
+| `Witness.obstructs` | none (`0` axioms) |
+| `containsCells_of_subset` | none (`0` axioms) |
 | `orient4_swap_de` | `[propext, Classical.choice, Quot.sound]` |
 | `barycentric_sum_eq` | `[propext, Classical.choice, Quot.sound]` |
 | `pts24_sharp_orientation_bounds` | `[propext, Classical.choice, Quot.sound]` |
@@ -44,6 +46,9 @@ Verified with `lean -DautoImplicit=false FlipGraphR4Core.lean` on Lean `v4.37.1`
 | `obstructionTable_verified` | `[propext, Classical.choice, Quot.sound]` |
 | `pts24_flip_obstruction` | `[propext, Classical.choice, Quot.sound]` |
 | `coreK_obstructs_extended` | `[propext, Classical.choice, Quot.sound]` |
+| `flipStep_preserves` | `[propext, Classical.choice, Quot.sound]` |
+| `flipPath_preserves` | `[propext, Classical.choice, Quot.sound]` |
+| `facetStars_perm` | `[propext, Classical.choice]` |
 | `pts24_cells252` | `[propext, Classical.choice, Quot.sound]` |
 | `pts24_facet_certificate` | `[propext, Classical.choice, Quot.sound]` |
 | `liftDual_verified` | `[propext, Classical.choice]` |
@@ -52,7 +57,10 @@ Verified with `lean -DautoImplicit=false FlipGraphR4Core.lean` on Lean `v4.37.1`
 
 ## Reproduce
 
+From a clean checkout with Lean 4.37.1 on `PATH`, run
+
 ```sh
-elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false FlipGraphR4Core.lean
-sha256sum -c SHA256SUMS.txt
+python3 -I -B ci/verify.py
 ```
+
+The gate checks every file against `SHA256SUMS.txt` before and after a fresh build. It compiles with `-DautoImplicit=false -DwarningAsError=true` and compares the complete theorem inventory and each exact transitive axiom set. Review changes to the source digest in the contract alongside any proof changes.
